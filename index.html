@@ -125,6 +125,55 @@
             display: block;
         }
 
+        /* Specific Situation Box */
+        .situation-box {
+            background: rgba(0, 255, 157, 0.05); /* Light accent background */
+            border: 1px solid var(--accent);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        .situation-title {
+            color: var(--accent);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .situation-title .icon {
+            font-size: 1.2rem;
+        }
+        .situation-text {
+            color: #ddd;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        /* Specific styles for situation points */
+        .situation-point {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            position: relative;
+        }
+        .situation-point::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .situation-point-text {
+            font-weight: bold;
+        }
+        .situation-point-explanation {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 2px;
+        }
+
+
         /* Comparison Box */
         .comparison-box {
             background: rgba(255, 255, 255, 0.03);
@@ -142,111 +191,210 @@
             gap: 15px;
             margin-top: 15px;
         }
-
         .comp-example-card {
-            background: rgba(0,0,0,0.3);
+            background: rgba(0,0,0,0.2);
             padding: 15px;
-            border-left: 2px solid var(--vs-color);
+            border-radius: 5px;
+            border-left: 3px solid;
         }
+        .comp-example-card.bad { border-color: var(--error); }
+        .comp-example-card.good { border-color: var(--accent); }
+        .comp-example-card .label {
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .comp-example-card.bad .label { color: var(--error); }
+        .comp-example-card.good .label { color: var(--accent); }
+        .comp-example-card .text { font-size: 0.95rem; color: #ccc; }
 
-        .comp-ex-label { font-size: 0.75rem; color: var(--vs-color); text-transform: uppercase; margin-bottom: 5px; }
-        .comp-ex-text { font-style: italic; color: #ccc; font-size: 0.9rem; }
 
-        /* Power Move Box */
-        .power-box {
-            background: rgba(0, 204, 255, 0.05);
+        /* Power Move Section */
+        .power-section {
+            background: rgba(0, 204, 255, 0.05); /* Light power color background */
             border: 1px solid var(--power-color);
             padding: 20px;
             margin-top: 20px;
             border-radius: 4px;
         }
-        .power-title { color: var(--power-color); font-weight: bold; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 10px; }
-        .power-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .power-col h4 { color: #fff; font-size: 0.9rem; margin-bottom: 8px; text-transform: uppercase; }
-        .power-col p { color: #aaa; font-size: 0.95rem; }
-        .power-bad { color: var(--error); }
-        .power-good { color: var(--accent); }
+        .power-title {
+            color: var(--power-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .power-text {
+            color: #ddd;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        .power-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .power-example-card {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid;
+        }
+        .power-example-card.bad { border-color: var(--error); }
+        .power-example-card.good { border-color: var(--accent); }
+        .power-example-card .label {
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .power-example-card.bad .label { color: var(--error); }
+        .power-example-card.good .label { color: var(--accent); }
+        .power-example-card .text { font-size: 0.95rem; color: #ccc; }
+        .power-note {
+            font-size: 0.85rem;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+        }
 
-        /* Bridge Expression Box */
+        /* Distinction Matrix */
+        .distinction-section {
+            background: rgba(255, 0, 85, 0.05); /* Light vs color background */
+            border: 1px solid var(--vs-color);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        .distinction-title {
+            color: var(--vs-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .distinction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .dist-card {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid;
+        }
+        .dist-card.formal { border-color: var(--power-color); }
+        .dist-card.informal { border-color: var(--error); }
+        .dist-card.neutral { border-color: var(--accent); }
+        .dist-head {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .dist-def {
+            font-size: 0.95rem;
+            color: #ccc;
+            margin-bottom: 8px;
+        }
+        .dist-ex {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Bridge Expressions */
         .bridge-section {
-            margin-top: 40px;
-            margin-bottom: 20px;
+            background: rgba(255, 153, 0, 0.05); /* Light bridge color background */
+            border: 1px solid var(--bridge-color);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
         }
         .bridge-title {
             color: var(--bridge-color);
-            font-size: 1.1rem;
+            font-weight: bold;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 15px;
-            border-bottom: 1px solid var(--bridge-color);
-            display: inline-block;
-            padding-bottom: 5px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         .bridge-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            gap: 15px;
         }
         .bridge-card {
-            background: rgba(255, 153, 0, 0.05);
-            border: 1px solid var(--bridge-color);
+            background: rgba(0,0,0,0.2);
             padding: 15px;
-            border-radius: 4px;
+            border-radius: 5px;
+            border-left: 3px solid var(--bridge-color);
         }
-        .bridge-example { color: #fff; font-size: 1rem; margin-bottom: 8px; font-style: italic; }
-        .bridge-context { color: var(--text-muted); font-size: 0.85rem; }
-        .bridge-highlight { color: var(--bridge-color); font-weight: bold; }
+        .bridge-example {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #eee;
+        }
+        .bridge-context {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
 
-        /* Distinction Matrix */
-        .distinction-section { margin-top: 30px; }
-        .distinction-title { color: #fff; font-size: 1rem; text-transform: uppercase; margin-bottom: 15px; border-bottom: 1px solid #444; display: inline-block; }
-        .distinction-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
-        .dist-card { padding: 15px; border-radius: 4px; border: 1px solid #333; }
-        .dist-card.critical { background: rgba(255, 77, 77, 0.1); border-color: var(--error); }
-        .dist-card.severe { background: rgba(255, 0, 255, 0.1); border-color: #ff00ff; }
-        .dist-card.material { background: rgba(0, 255, 157, 0.1); border-color: var(--accent); }
-        .dist-head { font-weight: bold; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 5px; }
-        .dist-card.critical .dist-head { color: var(--error); }
-        .dist-card.severe .dist-head { color: #ff00ff; }
-        .dist-card.material .dist-head { color: var(--accent); }
-        .dist-def { font-size: 0.85rem; color: #ddd; margin-bottom: 8px; }
-        .dist-ex { font-size: 0.8rem; color: #aaa; font-style: italic; }
-
-        /* Scenarios */
+        /* Scenarios Grid */
         .scenarios-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
+            gap: 25px;
+            margin-top: 40px;
         }
 
         .card {
-            background: var(--bg-card);
+            background-color: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 20px;
-            transition: transform 0.2s;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        .card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .card:hover { transform: translateY(-5px); }
 
         .card-header {
             display: flex;
             justify-content: space-between;
-            font-size: 0.8rem;
-            color: var(--text-muted);
+            align-items: center;
             margin-bottom: 15px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .card-header span:first-child {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .card-header span:last-child {
+            color: var(--text-muted);
+            font-size: 0.85rem;
         }
 
         .scenario-text {
             font-size: 1.1rem;
             color: var(--text-main);
             margin-bottom: 15px;
-            font-weight: 500;
-            border-left: 3px solid var(--accent);
-            padding-left: 15px;
+            flex-grow: 1;
         }
 
         .context-text {
@@ -256,12 +404,12 @@
             font-style: italic;
         }
 
-        /* Brazil Box */
         .brazil-box {
-            background: rgba(255, 204, 0, 0.05);
-            border: 1px solid var(--brazil-yellow);
-            border-radius: 6px;
+            background: rgba(0, 156, 59, 0.1); /* Brazil green tint */
+            border: 1px solid var(--brazil-green);
+            border-radius: 5px;
             padding: 15px;
+            margin-top: 15px;
         }
 
         .brazil-header {
@@ -271,378 +419,579 @@
             margin-bottom: 10px;
         }
 
-        .flag-icon { font-size: 1.5rem; }
+        .flag-icon {
+            font-size: 1.5rem;
+        }
 
         .brazil-equiv-label {
-            display: block;
-            font-size: 0.7rem;
+            font-size: 0.8rem;
             color: var(--brazil-yellow);
             text-transform: uppercase;
+            font-weight: bold;
+            display: block;
         }
 
         .brazil-equiv-text {
             font-size: 1rem;
+            color: var(--text-main);
             font-weight: bold;
-            color: #fff;
         }
 
         .brazil-explanation {
-            font-size: 0.9rem;
-            color: #ddd;
+            font-size: 0.85rem;
+            color: var(--text-muted);
             line-height: 1.4;
+            border-top: 1px dashed rgba(0, 156, 59, 0.3);
+            padding-top: 10px;
+            margin-top: 10px;
         }
 
         /* Exercise Section */
         .exercise-section {
-            background: linear-gradient(45deg, #1a1a1a, #222);
-            padding: 30px;
-            border-radius: 8px;
-            text-align: center;
+            background: var(--bg-card);
             border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 40px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
-        .prompt { font-size: 1.2rem; margin-bottom: 20px; color: var(--accent); }
+        .prompt {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
 
         .input-area {
-            width: 100%;
-            max-width: 500px;
-            padding: 15px;
-            background: #000;
+            width: 80%;
+            padding: 12px 15px;
             border: 1px solid var(--border);
-            color: #fff;
-            border-radius: 4px;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            border-radius: 5px;
             font-size: 1rem;
             margin-bottom: 15px;
+            outline: none;
+            transition: border-color 0.3s ease;
         }
 
-        .input-area:focus { outline: none; border-color: var(--accent); }
+        .input-area:focus { border-color: var(--accent); }
 
         .check-btn {
-            background: var(--accent);
+            background-color: var(--accent);
             color: #000;
             border: none;
             padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
             font-size: 1rem;
             font-weight: bold;
-            cursor: pointer;
-            border-radius: 4px;
             text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
         }
 
-        .check-btn:hover { background: #00cc7d; }
+        .check-btn:hover {
+            background-color: #00e68a; /* Slightly darker accent */
+            transform: translateY(-2px);
+        }
 
-        .feedback { margin-top: 15px; font-weight: bold; min-height: 24px; }
+        .feedback {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
         .feedback.success { color: var(--accent); }
         .feedback.error { color: var(--error); }
 
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 50px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; align-items: center; }
+            .nav-btn { width: 90%; margin-bottom: 10px; }
+            .scenarios-grid { grid-template-columns: 1fr; }
+            .power-grid, .comp-examples, .distinction-grid, .bridge-grid { grid-template-columns: 1fr; }
+            .input-area { width: 95%; }
+        }
     </style>
 </head>
 <body>
-
     <header>
-        <h1>Lego Disruptive <span style="color:var(--accent)">Block Chain</span></h1>
-        <div class="subtitle">Executive English for Brazilian Leaders</div>
+        <h1>Lego Disruptive Block Chain</h1>
+        <p class="subtitle">Mastering Executive English by Daby</p>
     </header>
 
-    <div class="nav-container">
-        <button class="nav-btn active" onclick="switchTab('may-i')">May I</button>
+    <nav class="nav-container">
+        <button class="nav-btn active" onclick="switchTab('may-i')">May I?</button>
         <button class="nav-btn" onclick="switchTab('i-beg-to-differ')">I Beg to Differ</button>
-        <button class="nav-btn" onclick="switchTab('buffer-phrases')">Buffer Phrases</button>
+        <button class="nav-btn" onclick="switchTab('buffer')">Buffer</button>
+        <button class="nav-btn" onclick="switchTab('may-i-expression')">May I? Expression...</button>
         <button class="nav-btn" onclick="switchTab('may-i-situations')">May I? - Different Situations</button>
-    </div>
+    </nav>
 
-    <div class="container" id="content-area">
-        <!-- Content injected via JS -->
-    </div>
+    <main class="container" id="content-area">
+        <!-- Content will be rendered here by JavaScript -->
+    </main>
+
+    <footer>
+        &copy; 2026 Lego Disruptive Block Chain. All rights reserved.
+    </footer>
 
     <script>
-        // 1. Initialize Mermaid manually to prevent auto-load errors
-        mermaid.initialize({ startOnLoad: false });
-
+        // Data for each lesson tab
         const lessonData = {
-            "may-i": {
-                title: "The Versatile 'May I'",
-                why: "Beyond simple permission, '<span class='h-yellow'>May I</span>' is a powerful phrase for politely initiating actions, offering help, or requesting attention in professional settings. It conveys respect and confidence.",
-                diagramCode: `
-                graph TD
-                  A((MAY I))
-                  A --> B[Initiate Action]
-                  A --> C[Offer Assistance]
-                  A --> D[Request Attention]
-                  B --> B1[May I start the presentation?]
-                  C --> C1[May I help you with that?]
-                  D --> D1[May I have a word?]
-                  style A fill:#00ff9d,color:#000
-                  style B fill:#181b21,stroke:#00ff9d,color:#fff
-                  style C fill:#181b21,stroke:#00ff9d,color:#fff
-                  style D fill:#181b21,stroke:#00ff9d,color:#fff
-                `,
-                powerMove: {
-                    title: "Formal vs. Informal Permission",
-                    bad: "\"Can I open the meeting?\" (Too direct, less formal)",
-                    good: "\"<span class='h-yellow'>May I</span> open the meeting?\" (Polite, professional, respectful of hierarchy)"
-                },
-                scenarios: [
-                    {
-                        company: "Scenario 1: Initiating a Meeting",
-                        role: "Team Lead",
-                        name: "Sofia",
-                        text: "\"Good morning, everyone. <span class='h-yellow'>May I</span> begin by outlining today's agenda?\"",
-                        context: "Sofia politely takes control, signaling the start of the meeting."
-                    },
-                    {
-                        company: "Scenario 2: Offering Help",
-                        role: "Colleague",
-                        name: "Ricardo",
-                        text: "\"I noticed you're struggling with the report. <span class='h-yellow'>May I</span> offer some assistance?\"",
-                        context: "Ricardo extends help respectfully, without assuming the other person's inability."
-                    },
-                    {
-                        company: "Scenario 3: Requesting a Moment",
-                        role: "Executive Assistant",
-                        name: "Paula",
-                        text: "\"Excuse me, Mr. Silva. <span class='h-yellow'>May I</span> have a quick word about your schedule?\"",
-                        context: "Paula requests attention politely, acknowledging the other person's time."
-                    }
-                ],
-                brazilEquiv: "POSSO / PERMITA-ME",
-                brazilTip: "Use '<span class='h-yellow'>May I</span>' for formal requests or when you want to show extra deference. It's more polished than 'Can I'.",
-                exercise: {
-                    prompt: "Translate: 'Posso apresentar os resultados agora?' (Use: May I)",
-                    keywords: ["may i", "present", "results", "now"],
-                    successMsg: "Excellent! You've mastered the polite initiation.",
-                    failMsg: "Remember to start with 'May I' for a professional tone."
-                }
-            },
-            "i-beg-to-differ": {
-                title: "The Art of 'I Beg to Differ'",
-                why: "Disagreeing in a professional setting requires finesse. '<span class='h-pink'>I beg to differ</span>' is a highly formal and polite way to express disagreement, signaling that you hold a different opinion without being confrontational or dismissive.",
-                diagramCode: `
-                graph TD
-                  A{Statement Made} --> B[Acknowledge (Optional)]
-                  B --> C[Softener: I beg to differ]
-                  C --> D[Present Counterpoint]
-                  style A fill:#181b21,stroke:#ff0055,color:#fff
-                  style B fill:#181b21,stroke:#ff0055,color:#fff
-                  style C fill:#ff0055,color:#fff
-                  style D fill:#181b21,stroke:#ff0055,color:#fff
-                `,
-                comparison: {
-                    title: "VS: Direct vs. Diplomatic Disagreement",
-                    text: "Avoid direct statements like 'You are wrong' or 'I don't agree'. '<span class='h-pink'>I beg to differ</span>' creates space for discussion rather than shutting it down.",
-                    examples: [
-                        { label: "Too Direct", text: "\"That's incorrect. Our strategy won't work.\"" },
-                        { label: "Diplomatic", text: "\"With all due respect, <span class='h-pink'>I beg to differ</span> on the feasibility of that approach.\"" }
+            'may-i': {
+                title: "Mastering 'May I?'",
+                why: "In executive communication, 'May I?' is your secret weapon for politeness and professionalism. It's not just about asking permission; it's about demonstrating respect, inviting collaboration, and maintaining a sophisticated tone. Using it correctly elevates your presence in any formal setting.",
+                specificSituation: {
+                    title: "When to Deploy 'May I?'",
+                    intro: "Use 'May I?' to signal respect and formality in specific professional contexts:",
+                    points: [
+                        { text: "Seeking Permission", explanation: "For actions that directly affect others or require approval.", color: "#00f2ff" },
+                        { text: "Polite Interruption", explanation: "To gracefully join or redirect a conversation without being abrupt.", color: "#ffe600" },
+                        { text: "Offering Assistance/Opinion", explanation: "To extend help or share a viewpoint in a non-presumptuous way.", color: "#ff00aa" },
+                        { text: "Formal Requests", explanation: "In written or spoken communication where decorum is paramount.", color: "#00ff9d" }
                     ]
                 },
-                scenarios: [
-                    {
-                        company: "Scenario 1: Challenging a Strategy",
-                        role: "Senior Consultant",
-                        name: "Gustavo",
-                        text: "\"While I understand the rationale, <span class='h-pink'>I beg to differ</span> on the projected market growth for next quarter.\"",
-                        context: "Gustavo politely challenges a key assumption without attacking the speaker."
-                    },
-                    {
-                        company: "Scenario 2: Disagreeing with a Decision",
-                        role: "Board Member",
-                        name: "Helena",
-                        text: "\"On this particular point, <span class='h-pink'>I beg to differ</span>. The long-term risks outweigh the short-term gains.\"",
-                        context: "Helena expresses a strong counter-opinion respectfully within a formal setting."
-                    }
-                ],
-                brazilEquiv: "COM TODO O RESPEITO, DISCORDO / PERMITO-ME DISCORDAR",
-                brazilTip: "This phrase is quite formal. Use it when you need to be firm but maintain utmost politeness, especially with superiors or clients.",
-                exercise: {
-                    prompt: "Translate: 'Com todo o respeito, discordo da sua análise.' (Use: I beg to differ)",
-                    keywords: ["i beg to differ", "analysis"],
-                    successMsg: "Perfect! You've mastered polite disagreement.",
-                    failMsg: "Remember to use 'I beg to differ' to soften your disagreement."
-                }
-            },
-            "buffer-phrases": {
-                title: "The Power of Buffer Phrases",
-                why: "Buffer phrases are essential for softening direct statements, introducing sensitive topics, or buying time to formulate your thoughts. They create a smoother, more diplomatic flow in conversations, preventing abruptness or perceived rudeness.",
                 diagramCode: `
-                graph TD
-                  A[Direct Statement] --> B{Add Buffer?}
-                  B -- Yes --> C[Buffer Phrase]
-                  C --> D[Softened Statement]
-                  B -- No --> E[Abrupt/Direct]
-                  style A fill:#181b21,stroke:#ff9900,color:#fff
-                  style C fill:#ff9900,color:#fff
-                  style D fill:#181b21,stroke:#ff9900,color:#fff
-                  style E fill:#ff4d4d,color:#fff
+                    graph TD
+                        A[Start Interaction] --> B{Need to ask permission or make a polite request?};
+                        B -- Yes --> C{Is the context formal or professional?};
+                        C -- Yes --> D["Use 'May I...?'"];
+                        D --> E[Demonstrates Respect & Politeness];
+                        E --> F[Achieve Desired Outcome Smoothly];
+                        C -- No --> G[Consider 'Can I?' or 'Could I?'];
+                        G --> F;
+                        B -- No --> H[Proceed with direct statement/action];
+                        H --> F;
                 `,
-                bridgeExamples: [
-                    {
-                        text: "\"<span class='bridge-highlight'>Just to clarify</span>, are we talking about the Q1 or Q2 figures?\"",
-                        context: "<strong>Clarification:</strong> Softly interrupting to ensure understanding."
-                    },
-                    {
-                        text: "\"<span class='bridge-highlight'>With all due respect</span>, I think we need to reconsider the budget allocation.\"",
-                        context: "<strong>Polite Disagreement:</strong> Introducing a challenging point respectfully."
-                    },
-                    {
-                        text: "\"<span class='bridge-highlight'>If I understand correctly</span>, the main challenge is resource allocation.\"",
-                        context: "<strong>Confirming Understanding:</strong> Paraphrasing to show you're listening and to confirm."
-                    },
-                    {
-                        text: "\"<span class='bridge-highlight'>I appreciate your point</span>, however, we have a different perspective.\"",
-                        context: "<strong>Acknowledging before Countering:</strong> Showing respect for the other's view before presenting your own."
-                    }
-                ],
-                scenarios: [
-                    {
-                        company: "Scenario 1: Introducing Bad News",
-                        role: "Project Manager",
-                        name: "Daniela",
-                        text: "\"<span class='h-cyan'>I'm afraid I have some difficult news</span> regarding the project timeline.\"",
-                        context: "Daniela prepares her audience for negative information, softening the blow."
-                    },
-                    {
-                        company: "Scenario 2: Correcting Information",
-                        role: "Analyst",
-                        name: "Eduardo",
-                        text: "\"<span class='h-cyan'>Just to be clear</span>, the sales figures actually increased by 15%, not 10%.\"",
-                        context: "Eduardo corrects a fact politely, avoiding a direct 'You're wrong'."
-                    },
-                    {
-                        company: "Scenario 3: Requesting a Delay",
-                        role: "Developer",
-                        name: "Fernanda",
-                        text: "\"<span class='h-cyan'>I was wondering if it would be possible to</span> extend the deadline by a day or two.\"",
-                        context: "Fernanda uses a soft, indirect request to ask for flexibility."
-                    }
-                ],
-                brazilEquiv: "SÓ PARA ESCLARECER / COM TODO O RESPEITO / EU ESTAVA PENSANDO SE SERIA POSSÍVEL",
-                brazilTip: "Buffer phrases are like a linguistic cushion. They make your communication smoother and more palatable, especially in high-stakes conversations.",
-                exercise: {
-                    prompt: "Translate: 'Só para esclarecer, você pode confirmar a data?' (Use: Just to clarify)",
-                    keywords: ["just to clarify", "confirm", "date"],
-                    successMsg: "Excellent! You've used a perfect buffer.",
-                    failMsg: "Try starting with 'Just to clarify' to soften the request."
-                }
-            },
-            "may-i-situations": { // Renamed key for the new tab
-                title: "Deep Dive: 'May I?' in Professional Situations",
-                why: "This tab focuses exclusively on the versatile phrase '<span class='h-yellow'>May I?</span>' – exploring its various applications from seeking permission to politely interrupting or offering assistance, always maintaining a professional and respectful tone.",
-                diagramCode: `
-                graph TD
-                  A((MAY I?))
-                  A --> B[Seek Permission]
-                  A --> C[Offer Help]
-                  A --> D[Polite Interruption]
-                  A --> E[Initiate Action]
-                  B --> B1[May I ask a question?]
-                  C --> C1[May I assist you?]
-                  D --> D1[May I interject briefly?]
-                  E --> E1[May I proceed with the next step?]
-                  style A fill:#00ff9d,color:#000
-                  style B,C,D,E fill:#181b21,stroke:#00ff9d,color:#fff
-                `,
-                powerMove: {
-                    title: "The Nuance of 'May I?' vs. 'Can I?'",
-                    bad: "\"Can I share my screen?\" (Less formal, implies ability)",
-                    good: "\"<span class='h-yellow'>May I</span> share my screen?\" (More formal, implies permission and respect)",
-                    note: "Use 'May I?' when seeking permission, especially in formal settings or with superiors. 'Can I?' is more about capability."
+                comparison: {
+                    title: "May I? vs. Can I?",
+                    text: "While 'Can I?' inquires about ability, 'May I?' specifically asks for permission. In formal settings, confusing the two can subtly undermine your professional image.",
+                    examples: [
+                        { label: "Less Formal / Ability", text: "Can I use your computer?", type: "bad" },
+                        { label: "Formal / Permission", text: "May I use your computer?", type: "good" }
+                    ]
                 },
-                mayIExamples: [ // Renamed from bridgeExamples to be specific to May I
-                    {
-                        text: "\"Excuse me, <span class='bridge-highlight'>may I</span> add a point here?\"",
-                        context: "<strong>Polite Interruption:</strong> Gently entering a conversation to contribute."
-                    },
-                    {
-                        text: "\"Before we conclude, <span class='bridge-highlight'>may I</span> quickly summarize the key decisions?\"",
-                        context: "<strong>Initiating Action:</strong> Taking the lead to perform a task."
-                    },
-                    {
-                        text: "\"I see you're reviewing the document. <span class='bridge-highlight'>May I</span> offer a second pair of eyes?\"",
-                        context: "<strong>Offering Assistance:</strong> Proposing help in a non-intrusive way."
-                    }
+                powerMove: {
+                    title: "The Politeness Amplifier",
+                    text: "Choosing 'May I?' over 'Can I?' isn't just about grammar; it's a strategic move to amplify your politeness and command respect in high-stakes conversations. It signals that you value decorum and the other person's authority.",
+                    bad: { label: "Avoid (Impolite)", text: "Can I start the presentation now? (Implies 'Am I able to?')", },
+                    good: { label: "Prefer (Polite)", text: "May I start the presentation now? (Implies 'Do I have your permission?')", },
+                    note: "💡 'Can I?' asks about *ability*. 'May I?' asks for *permission*. In formal settings, always opt for 'May I?' to avoid sounding presumptuous. For even softer requests, consider 'Might I?'"
+                },
+                mayIExamples: [
+                    { text: "May I interject for a moment?", context: "To politely interrupt a speaker or discussion." },
+                    { text: "May I offer a different perspective?", context: "To introduce an alternative viewpoint respectfully." },
+                    { text: "May I proceed with the next steps?", context: "To seek approval before moving forward on a task." },
+                    { text: "May I ask a clarifying question?", context: "To request permission to ask a question during a presentation or meeting." },
+                    { text: "May I suggest an alternative approach?", context: "To propose a new method or idea in a collaborative setting." }
                 ],
                 scenarios: [
                     {
-                        company: "Scenario 1: Requesting to Speak",
-                        role: "Junior Analyst",
-                        name: "Bruno",
-                        text: "\"During the Q&A, <span class='h-yellow'>may I</span> ask a follow-up question about the budget?\"",
-                        context: "Bruno politely requests permission to speak, showing respect for the speaker's turn."
+                        company: "GlobalTech Inc.",
+                        role: "Senior Project Manager",
+                        name: "Dr. Anya Sharma",
+                        text: "You need to access confidential client data for a critical report. Your colleague, Sarah, is currently using the shared database.",
+                        context: "How do you politely ask Sarah for access?",
+                        brazilEquiv: "Posso acessar os dados do cliente?",
+                        brazilTip: "While 'Posso' (Can I) is common, 'Seria possível/permitido que eu...' (Would it be possible/permitted for me to...) adds a layer of formality similar to 'May I?'"
                     },
                     {
-                        company: "Scenario 2: Offering a Solution",
-                        role: "IT Specialist",
-                        name: "Camila",
-                        text: "\"The system seems to be frozen. <span class='h-yellow'>May I</span> try restarting the application?\"",
-                        context: "Camila offers a solution, seeking approval before taking action."
-                    },
-                    {
-                        company: "Scenario 3: Changing the Topic",
+                        company: "Innovate Solutions",
                         role: "Marketing Director",
-                        name: "Diego",
-                        text: "\"Now that we've covered sales, <span class='h-yellow'>may I</span> shift our focus to the upcoming campaign?\"",
-                        context: "Diego uses 'May I?' to smoothly transition to a new topic, acknowledging the current discussion."
+                        name: "Mr. David Chen",
+                        text: "During a board meeting, you have a crucial insight that could pivot the current strategy. The CEO is speaking.",
+                        context: "How do you politely interject your idea?",
+                        brazilEquiv: "Posso interromper por um momento?",
+                        brazilTip: "In Brazil, 'Com licença, posso...' (Excuse me, may I...) is a very polite way to interject, mirroring the respect of 'May I?'"
                     }
                 ],
-                brazilEquiv: "POSSO / PERMITA-ME / COM LICENÇA",
-                brazilTip: "The power of '<span class='h-yellow'>May I?</span>' lies in its inherent politeness and formality. It's perfect for navigating professional interactions with grace.",
                 exercise: {
-                    prompt: "Translate: 'Com licença, posso fazer uma sugestão?' (Use: May I)",
-                    keywords: ["may i", "make a suggestion", "offer a suggestion"],
-                    successMsg: "Fantastic! You've used 'May I?' perfectly.",
-                    failMsg: "Remember to start with 'May I' for a polite request."
+                    prompt: "Translate: 'Eu posso fazer uma pergunta sobre o orçamento?' (in a formal business meeting)",
+                    keywords: ["may i", "ask", "question", "about", "budget"],
+                    successMsg: "Excellent! 'May I ask a question about the budget?' is perfectly polite and professional.",
+                    failMsg: "Not quite. Remember, 'May I?' is for permission in formal settings. Try again!"
+                }
+            },
+            'i-beg-to-differ': {
+                title: "The Art of Disagreement: 'I Beg to Differ'",
+                why: "'I Beg to Differ' is a sophisticated phrase for expressing disagreement while maintaining utmost respect and professionalism. It's crucial in executive settings where challenging ideas is necessary but preserving relationships and decorum is paramount. It allows you to present an opposing view without being confrontational or dismissive.",
+                specificSituation: {
+                    title: "When to Gracefully Disagree",
+                    intro: "'I Beg to Differ' is best used in situations requiring a delicate balance between asserting your viewpoint and respecting the speaker:",
+                    points: [
+                        { text: "Formal Debates/Meetings", explanation: "When presenting a counter-argument to a senior colleague or client.", color: "#00f2ff" },
+                        { text: "Challenging Assumptions", explanation: "To politely question a premise or conclusion without direct accusation.", color: "#ffe600" },
+                        { text: "Providing Alternative Views", explanation: "When offering a different perspective that contradicts the prevailing one.", color: "#ff00aa" },
+                        { text: "Maintaining Professionalism", explanation: "In any scenario where direct contradiction might be perceived as rude.", color: "#00ff9d" }
+                    ]
+                },
+                diagramCode: `
+                    graph TD
+                        A[Colleague/Superior States Opinion] --> B{Do you disagree?};
+                        B -- Yes --> C{Is the context formal/professional?};
+                        C -- Yes --> D["Use 'I Beg to Differ'"];
+                        D --> E[State Your Counter-Argument Calmly];
+                        E --> F[Maintain Professional Respect];
+                        F --> G[Achieve Constructive Dialogue];
+                        C -- No --> H[Consider 'I don't agree' or 'I see it differently'];
+                        H --> E;
+                        B -- No --> I[Acknowledge & Support Opinion];
+                        I --> G;
+                `,
+                comparison: {
+                    title: "I Beg to Differ vs. I Disagree",
+                    text: "While 'I disagree' is direct, 'I beg to differ' is a softer, more formal, and less confrontational way to express an opposing view. It signals respect for the other person's opinion even as you present your own.",
+                    examples: [
+                        { label: "Direct / Less Formal", text: "I disagree with your assessment.", type: "bad" },
+                        { label: "Polite / Formal", text: "I beg to differ on that point.", type: "good" }
+                    ]
+                },
+                powerMove: {
+                    title: "The Diplomatic Challenge",
+                    text: "'I Beg to Differ' is a power move because it allows you to challenge authority or prevailing opinion without causing offense. It positions you as thoughtful and respectful, rather than argumentative, making your counter-argument more likely to be heard and considered.",
+                    bad: { label: "Confrontational", text: "You're wrong about that strategy.", },
+                    good: { label: "Diplomatic", text: "I beg to differ on the proposed strategy; I believe we should consider X.", },
+                    note: "💡 Always follow 'I beg to differ' with a clear, concise, and evidence-based explanation of your differing viewpoint. This reinforces your professionalism."
+                },
+                bridgeExamples: [
+                    { text: "I beg to differ, but the market data suggests otherwise.", context: "Using data to support your counter-argument." },
+                    { text: "With all due respect, I beg to differ on the feasibility of that timeline.", context: "Adding a respectful preamble to soften the disagreement." },
+                    { text: "I beg to differ, and I'd like to present an alternative solution.", context: "Immediately following with a constructive alternative." },
+                    { text: "While I understand your point, I beg to differ regarding the long-term implications.", context: "Acknowledging their point before disagreeing." },
+                    { text: "I beg to differ on the interpretation of those results.", context: "Focusing the disagreement on interpretation rather than fact." }
+                ],
+                scenarios: [
+                    {
+                        company: "FinanceCorp",
+                        role: "Investment Analyst",
+                        name: "Ms. Emily White",
+                        text: "Your senior manager proposes an investment strategy you believe carries excessive risk based on your analysis.",
+                        context: "How do you politely voice your strong disagreement in a team meeting?",
+                        brazilEquiv: "Com todo o respeito, discordo.",
+                        brazilTip: "In Brazil, 'Com todo o respeito, discordo' (With all due respect, I disagree) or 'Permito-me discordar' (I allow myself to disagree) convey a similar level of formal politeness."
+                    },
+                    {
+                        company: "LegalShield LLP",
+                        role: "Associate Counsel",
+                        name: "Mr. Alex Rodriguez",
+                        text: "During a client consultation, a partner suggests a legal approach you know has been recently overturned by a new precedent.",
+                        context: "How do you correct the partner without undermining their authority?",
+                        brazilEquiv: "Permito-me discordar, com base na jurisprudência recente.",
+                        brazilTip: "Phrases like 'Permito-me discordar' are very formal and effective in legal or academic settings in Brazil, similar to 'I beg to differ'."
+                    }
+                ],
+                exercise: {
+                    prompt: "Translate: 'Eu discordo da sua conclusão sobre o projeto.' (in a formal report to the board)",
+                    keywords: ["i beg to differ", "conclusion", "project"],
+                    successMsg: "Spot on! 'I beg to differ on your conclusion regarding the project' is perfectly diplomatic.",
+                    failMsg: "Almost! Remember to use the formal phrase for disagreement. Try again!"
+                }
+            },
+            'buffer': {
+                title: "The Power of the 'Buffer'",
+                why: "In high-stakes executive communication, a 'buffer' is a softening phrase used to introduce potentially unwelcome news, a disagreement, or a sensitive topic. It prepares the listener, reduces defensiveness, and maintains a positive tone, ensuring your message is received constructively. It's about delivering impact without causing friction.",
+                specificSituation: {
+                    title: "Strategic Deployment of Buffers",
+                    intro: "Buffers are invaluable when you need to deliver information that might be challenging or require careful handling:",
+                    points: [
+                        { text: "Delivering Bad News", explanation: "To soften the blow of negative outcomes or decisions.", color: "#ff00aa" },
+                        { text: "Expressing Disagreement", explanation: "To introduce a differing opinion respectfully (often combined with 'I beg to differ').", color: "#ffe600" },
+                        { text: "Making a Difficult Request", explanation: "To precede a demand or request that might be inconvenient for others.", color: "#00f2ff" },
+                        { text: "Introducing Sensitive Topics", explanation: "To prepare the audience for a discussion that requires tact.", color: "#00ff9d" }
+                    ]
+                },
+                diagramCode: `
+                    graph TD
+                        A[Sensitive Message to Deliver] --> B{Is directness likely to cause friction/offense?};
+                        B -- Yes --> C["Introduce with a 'Buffer' Phrase"];
+                        C --> D[Message is Softened & Contextualized];
+                        D --> E[Listener is Prepared & Less Defensive];
+                        E --> F[Message Received Constructively];
+                        B -- No --> G[Deliver Message Directly];
+                        G --> F;
+                `,
+                comparison: {
+                    title: "Buffer vs. Directness",
+                    text: "Directness can be efficient but risky with sensitive information. A buffer prioritizes relationship and reception, ensuring the message lands well, even if it takes a few extra words.",
+                    examples: [
+                        { label: "Direct / Abrupt", text: "Your proposal was rejected.", type: "bad" },
+                        { label: "Buffered / Tactful", text: "I'm afraid I have some difficult news regarding your proposal.", type: "good" }
+                    ]
+                },
+                powerMove: {
+                    title: "The Emotional Intelligence Shield",
+                    text: "Using a buffer is a display of high emotional intelligence. It shows you anticipate the listener's reaction and care about how your message impacts them. This builds trust and rapport, even when delivering tough news, making you a more effective and respected communicator.",
+                    bad: { label: "Blunt", text: "The project is behind schedule.", },
+                    good: { label: "Empathetic", text: "I'm sorry to report that the project is facing some delays.", },
+                    note: "💡 A good buffer acknowledges the difficulty of the message without apologizing for the facts. It sets the stage for the information to follow."
+                },
+                bridgeExamples: [
+                    { text: "I'm afraid I have some difficult news...", context: "To precede bad news." },
+                    { text: "With all due respect, I see things a bit differently...", context: "To introduce a disagreement." },
+                    { text: "I understand this is a busy time, however...", context: "To make a difficult request." },
+                    { text: "It's come to my attention that...", context: "To introduce a sensitive observation." },
+                    { text: "I wanted to touch base on a slightly sensitive matter...", context: "To open a discussion on a delicate topic." }
+                ],
+                scenarios: [
+                    {
+                        company: "TechSolutions",
+                        role: "HR Director",
+                        name: "Ms. Sarah Lee",
+                        text: "You need to inform a long-term employee that their role is being restructured, which will involve a significant change in responsibilities.",
+                        context: "How do you start this conversation to minimize distress?",
+                        brazilEquiv: "Tenho uma notícia delicada para compartilhar...",
+                        brazilTip: "In Brazil, 'Tenho uma notícia delicada para compartilhar...' (I have delicate news to share...) or 'Preciso conversar sobre um assunto sensível...' (I need to talk about a sensitive matter...) serve as effective buffers."
+                    },
+                    {
+                        company: "Global Marketing Co.",
+                        role: "Account Manager",
+                        name: "Mr. Carlos Mendes",
+                        text: "You need to tell a key client that their campaign launch will be delayed due to unforeseen technical issues.",
+                        context: "How do you deliver this news while maintaining client trust?",
+                        brazilEquiv: "Infelizmente, teremos um pequeno atraso...",
+                        brazilTip: "Phrases like 'Infelizmente, teremos um pequeno atraso...' (Unfortunately, we will have a small delay...) or 'Gostaria de informar sobre uma pequena alteração...' (I'd like to inform you about a small change...) are common buffers."
+                    }
+                ],
+                exercise: {
+                    prompt: "Translate: 'O projeto falhou.' (when reporting to a CEO)",
+                    keywords: ["i'm afraid", "report", "project", "did not meet", "expectations"],
+                    successMsg: "Perfect! 'I'm afraid to report that the project did not meet expectations' is a tactful way to deliver the news.",
+                    failMsg: "Not quite. Remember to use a buffer to soften the impact. Try again!"
+                }
+            },
+            'may-i-expression': {
+                title: "The 'May I?' Expression: Nuances & Impact",
+                why: "Beyond simple permission, the 'May I?' expression carries significant weight in shaping perceptions of your communication. It's a tool for nuanced interaction, allowing you to control the tone, demonstrate respect, and strategically position your contributions in complex discussions.",
+                specificSituation: {
+                    title: "Advanced 'May I?' Scenarios",
+                    intro: "Explore specific contexts where 'May I?' adds a layer of sophistication to your communication:",
+                    points: [
+                        { text: "Seeking Clarification", explanation: "To ask for more detail without implying a lack of understanding.", color: "#00f2ff" },
+                        { text: "Proposing a New Agenda Item", explanation: "To suggest adding a topic to a meeting respectfully.", color: "#ffe600" },
+                        { text: "Requesting a Moment of Attention", explanation: "To ask for focus before delivering important information.", color: "#ff00aa" },
+                        { text: "Initiating a Private Conversation", explanation: "To politely ask for a one-on-one discussion.", color: "#00ff9d" }
+                    ]
+                },
+                diagramCode: `
+                    graph TD
+                        A[Need to Communicate] --> B{Is the message sensitive, interruptive, or requiring high politeness?};
+                        B -- Yes --> C["Frame with 'May I...?'"];
+                        C --> D[Enhances Professional Image];
+                        D --> E[Fosters Positive Reception];
+                        E --> F[Achieves Strategic Communication Goal];
+                        B -- No --> G[Use standard polite phrasing];
+                        G --> F;
+                `,
+                comparison: {
+                    title: "Subtle Differences: 'May I?' in Action",
+                    text: "The choice of phrasing around 'May I?' can subtly alter the perceived intent, from a direct request to a more deferential inquiry.",
+                    examples: [
+                        { label: "Direct Request", text: "May I have the report?", type: "bad" },
+                        { label: "Deferential Inquiry", text: "May I trouble you for the report?", type: "good" }
+                    ]
+                },
+                powerMove: {
+                    title: "The Gravitas Infuser",
+                    text: "Using 'May I?' with careful consideration of the accompanying verbs and context infuses your communication with gravitas. It shows you are thoughtful, deliberate, and respectful of the communication space, making your words carry more weight.",
+                    bad: { label: "Casual", text: "May I jump in here?", },
+                    good: { label: "Measured", text: "May I respectfully offer a point of clarification?", },
+                    note: "💡 Pair 'May I?' with verbs that reflect the precise level of formality and intent you wish to convey (e.g., 'interject,' 'propose,' 'inquire')."
+                },
+                mayIExpressionExamples: [
+                    { text: "May I humbly suggest...", context: "To propose an idea with extreme deference." },
+                    { text: "May I be so bold as to ask...", context: "To ask a potentially intrusive question politely." },
+                    { text: "May I draw your attention to...", context: "To politely redirect focus to a specific point." },
+                    { text: "May I prevail upon you for...", context: "To make a formal and somewhat demanding request." },
+                    { text: "May I have a word with you privately?", context: "To request a confidential discussion." }
+                ],
+                scenarios: [
+                    {
+                        company: "Global Summit",
+                        role: "Keynote Speaker",
+                        name: "Dr. Evelyn Reed",
+                        text: "During a Q&A session, an audience member asks a question that is off-topic. You want to gently steer the conversation back.",
+                        context: "How do you politely regain control of the discussion?",
+                        brazilEquiv: "Com licença, posso redirecionar para o tema principal?",
+                        brazilTip: "In formal Brazilian contexts, 'Com licença, posso...' (Excuse me, may I...) followed by a gentle redirection is highly effective."
+                    },
+                    {
+                        company: "Board Meeting",
+                        role: "Board Member",
+                        name: "Mr. Julian Vance",
+                        text: "A heated discussion is taking place, and you have a critical piece of information that could de-escalate the tension.",
+                        context: "How do you interject to share this information without adding to the chaos?",
+                        brazilEquiv: "Permito-me intervir para uma informação crucial.",
+                        brazilTip: "Using 'Permito-me intervir...' (I allow myself to intervene...) is a very formal and impactful way to interject in high-level Brazilian meetings."
+                    }
+                ],
+                exercise: {
+                    prompt: "Translate: 'Eu posso ter um momento do seu tempo?' (when asking a busy executive for a brief chat)",
+                    keywords: ["may i", "have", "moment", "your time"],
+                    successMsg: "Precisely! 'May I have a moment of your time?' is the perfect polite request.",
+                    failMsg: "Not quite. Remember the formality. How would you politely ask for time?"
+                }
+            },
+            'may-i-situations': {
+                title: "Situational Mastery: 'May I?' in Context",
+                why: "Understanding 'May I?' isn't just about grammar; it's about mastering the social and professional dynamics of communication. Each situation demands a slightly different approach, and knowing these nuances allows you to navigate complex interactions with grace and effectiveness.",
+                specificSituation: {
+                    title: "Deep Dive: Contextual 'May I?'",
+                    intro: "Let's break down specific scenarios and how 'May I?' is tailored for maximum impact:",
+                    points: [
+                        { text: "Formal Presentation", explanation: "To ask for permission to use visuals or transition slides.", color: "#ff00aa" },
+                        { text: "Client Negotiation", explanation: "To propose a break or suggest a new term respectfully.", color: "#00f2ff" },
+                        { text: "Team Collaboration", explanation: "To offer help or ask to review a colleague's work.", color: "#ffe600" },
+                        { text: "Performance Review", explanation: "To ask for clarification on feedback or propose a development plan.", color: "#00ff9d" }
+                    ]
+                },
+                diagramCode: `
+                    graph TD
+                        A[Specific Professional Situation] --> B{What is the desired outcome?};
+                        B -- Permission --> C["'May I' + Action Verb"];
+                        B -- Interruption --> D["'May I' + Softening Phrase"];
+                        B -- Offer --> E["'May I' + Offer Verb"];
+                        C --> F[Achieve Goal Politely];
+                        D --> F;
+                        E --> F;
+                `,
+                comparison: {
+                    title: "Tailoring 'May I?' for Impact",
+                    text: "The effectiveness of 'May I?' often lies in its specific application. A generic 'May I?' might suffice, but a tailored one truly shines.",
+                    examples: [
+                        { label: "Generic", text: "May I speak?", type: "bad" },
+                        { label: "Contextual", text: "May I elaborate on that point?", type: "good" }
+                    ]
+                },
+                powerMove: {
+                    title: "The Situational Architect",
+                    text: "By consciously adapting 'May I?' to the specific situation, you become a situational architect of communication. You demonstrate foresight, empathy, and strategic thinking, ensuring your message is not only understood but also appreciated for its tact.",
+                    bad: { label: "One-size-fits-all", text: "May I say something?", },
+                    good: { label: "Precision-crafted", text: "May I respectfully share an observation regarding the market trends?", },
+                    note: "💡 Always consider your audience, the context, and your objective when crafting your 'May I?' statement. Precision enhances impact."
+                },
+                mayIExpressionExamples: [ // Reusing this for examples relevant to situations
+                    { text: "May I begin the presentation now?", context: "In a formal meeting, seeking explicit permission to start." },
+                    { text: "May I suggest we take a short break?", context: "During a long negotiation, proposing a pause respectfully." },
+                    { text: "May I assist you with that report?", context: "Offering help to a colleague in a non-intrusive manner." },
+                    { text: "May I clarify the feedback on my performance?", context: "In a review, asking for more detail on specific points." },
+                    { text: "May I propose a different approach to this challenge?", context: "In a brainstorming session, introducing a new idea politely." }
+                ],
+                scenarios: [
+                    {
+                        company: "Annual Shareholder Meeting",
+                        role: "CEO",
+                        name: "Ms. Eleanor Vance",
+                        text: "You are about to present the annual financial results to a large, critical audience.",
+                        context: "How do you formally ask for permission to begin your presentation?",
+                        brazilEquiv: "Posso iniciar a apresentação agora?",
+                        brazilTip: "In very formal Brazilian settings, 'Permito-me iniciar a apresentação?' (Do I permit myself to start the presentation?) or 'Com a devida permissão, posso iniciar?' (With due permission, may I start?) are highly appropriate."
+                    },
+                    {
+                        company: "Cross-Departmental Project",
+                        role: "Team Lead",
+                        name: "Mr. Kenji Tanaka",
+                        text: "A colleague from another department is struggling with a technical issue you can easily resolve, but you don't want to overstep.",
+                        context: "How do you politely offer your assistance?",
+                        brazilEquiv: "Posso ajudar com isso?",
+                        brazilTip: "While 'Posso ajudar?' is common, adding 'Gostaria de saber se posso ajudar...' (I'd like to know if I can help...) or 'Permite-me oferecer ajuda?' (Do you permit me to offer help?) adds a layer of politeness."
+                    }
+                ],
+                exercise: {
+                    prompt: "Translate: 'Eu posso fazer uma sugestão para a agenda da reunião?' (in an email to a meeting organizer)",
+                    keywords: ["may i", "make", "suggestion", "meeting agenda"],
+                    successMsg: "Excellent! 'May I make a suggestion for the meeting agenda?' is perfectly phrased.",
+                    failMsg: "Not quite. Remember to use 'May I?' for polite suggestions in formal contexts. Try again!"
                 }
             }
         };
 
-        // --- LOGIC ---
-        let currentKey = 'may-i'; // Set initial tab to 'may-i'
+        let currentKey = 'may-i'; // Default tab
 
+        // Function to render content based on the active tab
         async function renderContent(key) {
             currentKey = key;
-            const data = lessonData[key];
             const container = document.getElementById('content-area');
+            const data = lessonData[key];
 
-            // Optional Comparison Box
-            let comparisonHTML = '';
-            if (data.comparison) {
-                let examplesHTML = '';
-                if (data.comparison.examples) {
-                    examplesHTML = `<div class="comp-examples">
-                        ${data.comparison.examples.map(ex => `
-                            <div class="comp-example-card">
-                                <div class="comp-ex-label">${ex.label}</div>
-                                <div class="comp-ex-text">${ex.text}</div>
-                            </div>
-                        `).join('')}
-                    </div>`;
-                }
+            if (!data) {
+                container.innerHTML = `<div class="intro-section"><h2 class="intro-title">Content Not Found</h2><p class="intro-text">Please select a valid tab.</p></div>`;
+                return;
+            }
 
-                comparisonHTML = `
-                    <div class="comparison-box">
-                        <div class="comp-title">${data.comparison.title}</div>
-                        <div class="comp-text">${data.comparison.text}</div>
-                        ${examplesHTML}
+            // Generate Specific Situation HTML
+            let situationHTML = '';
+            if (data.specificSituation) {
+                const pointsHTML = data.specificSituation.points.map(point => `
+                    <div class="situation-point">
+                        <span class="situation-point-text" style="color: ${point.color};">${point.text}:</span>
+                        <span class="situation-point-explanation">${point.explanation}</span>
+                    </div>
+                `).join('');
+
+                situationHTML = `
+                    <div class="situation-box">
+                        <div class="situation-title"><span class="icon">🎯</span> ${data.specificSituation.title}</div>
+                        <p class="situation-text">${data.specificSituation.intro}</p>
+                        <div class="situation-points-grid">
+                            ${pointsHTML}
+                        </div>
                     </div>
                 `;
             }
 
-            // Optional Power Move Box
+            // Generate Comparison HTML
+            let comparisonHTML = '';
+            if (data.comparison) {
+                comparisonHTML = `
+                    <div class="comparison-box">
+                        <div class="comp-title">⚖️ ${data.comparison.title}</div>
+                        <p class="comp-text">${data.comparison.text}</p>
+                        <div class="comp-examples">
+                            <div class="comp-example-card ${data.comparison.examples[0].type}">
+                                <span class="label">${data.comparison.examples[0].label}</span>
+                                <span class="text">${data.comparison.examples[0].text}</span>
+                            </div>
+                            <div class="comp-example-card ${data.comparison.examples[1].type}">
+                                <span class="label">${data.comparison.examples[1].label}</span>
+                                <span class="text">${data.comparison.examples[1].text}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Generate Power Move HTML
             let powerHTML = '';
             if (data.powerMove) {
                 powerHTML = `
-                    <div class="power-box">
-                        <div class="power-title">${data.powerMove.title}</div>
+                    <div class="power-section">
+                        <div class="power-title">🚀 ${data.powerMove.title}</div>
+                        <p class="power-text">${data.powerMove.text}</p>
                         <div class="power-grid">
-                            <div class="power-col">
-                                <h4 class="power-bad">Avoid / Weak</h4>
-                                <p>${data.powerMove.bad}</p>
+                            <div class="power-example-card bad">
+                                <span class="label">${data.powerMove.bad.label}</span>
+                                <span class="text">${data.powerMove.bad.text}</span>
                             </div>
-                            <div class="power-col">
-                                <h4 class="power-good">Use / Strong</h4>
-                                <p>${data.powerMove.good}</p>
+                            <div class="power-example-card good">
+                                <span class="label">${data.powerMove.good.label}</span>
+                                <span class="text">${data.powerMove.good.text}</span>
                             </div>
                         </div>
+                        ${data.powerMove.note ? `<p class="power-note" style="color: var(--text-muted);">${data.powerMove.note}</p>` : ''}
                     </div>
                 `;
             }
@@ -666,15 +1015,26 @@
                 `;
             }
 
-            // Bridge Expression Section (now also handles mayIExamples)
+            // Bridge Expression Section (now handles bridgeExamples, mayIExamples, and mayIExpressionExamples)
             let bridgeHTML = '';
-            if (data.bridgeExamples || data.mayIExamples) { // Check for either
-                const examplesToUse = data.mayIExamples || data.bridgeExamples; // Prioritize mayIExamples if present
-                const titleText = data.mayIExamples ? "Versatile Uses of 'May I?'" : "As a Bridge Expression";
+            if (data.bridgeExamples || data.mayIExamples || data.mayIExpressionExamples) {
+                let examplesToUse;
+                let titleText;
+
+                if (data.mayIExpressionExamples) {
+                    examplesToUse = data.mayIExpressionExamples;
+                    titleText = "Contextual Uses of 'May I?' Expression";
+                } else if (data.mayIExamples) {
+                    examplesToUse = data.mayIExamples;
+                    titleText = "Versatile Uses of 'May I?'";
+                } else {
+                    examplesToUse = data.bridgeExamples;
+                    titleText = "Strategic Integration with Discourse Markers"; // New title for I Beg to Differ's bridgeExamples
+                }
 
                 bridgeHTML = `
                     <div class="bridge-section">
-                        <div class="bridge-title">${titleText}</div>
+                        <div class="bridge-title">🌉 ${titleText}</div>
                         <div class="bridge-grid">
                             ${examplesToUse.map(b => `
                                 <div class="bridge-card">
@@ -702,10 +1062,10 @@
                             <div class="flag-icon">🇧🇷</div>
                             <div>
                                 <span class="brazil-equiv-label">Real Equivalent</span>
-                                <span class="brazil-equiv-text">${data.brazilEquiv}</span>
+                                <span class="brazil-equiv-text">${s.brazilEquiv || data.brazilEquiv}</span>
                             </div>
                         </div>
-                        <div class="brazil-explanation">${data.brazilTip}</div>
+                        <div class="brazil-explanation">${s.brazilTip || data.brazilTip}</div>
                     </div>
                 </div>
             `).join('');
@@ -715,6 +1075,8 @@
                 <div class="intro-section">
                     <h2 class="intro-title">${data.title}</h2>
                     <p class="intro-text">${data.why}</p>
+
+                    ${situationHTML}
 
                     <!-- Diagram Container -->
                     ${data.diagramCode ? `
@@ -799,7 +1161,7 @@
         }
 
         // Initial Render
-        renderContent('may-i');
+        renderContent('may-i'); // Render the first tab ('may-i') initially
 
     </script>
 </body>
