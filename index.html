@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lego Disruptive Block Chain by Daby</title>
+    <!-- Mermaid JS for Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0f1115;
+            --bg-card: #181b21;
+            --accent: #00ff9d; /* Neon Green */
+            --accent-dim: rgba(0, 255, 157, 0.1);
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --border: #2d333b;
+            --brazil-yellow: #ffcc00;
+            --brazil-green: #009c3b;
+            --error: #ff4d4d;
+            --vs-color: #ff0055;
+            --power-color: #00ccff;
+            --bridge-color: #ff9900;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* --- NEW HIGHLIGHT CLASSES --- */
+        .h-yellow { color: #ffe600; font-weight: bold; }
+        .h-cyan { color: #00f2ff; font-weight: bold; }
+        .h-pink { color: #ff00aa; font-weight: bold; }
+        .h-under { text-decoration: underline; text-decoration-color: rgba(255,255,255,0.5); text-underline-offset: 3px; }
+        .h-box { background: rgba(255,255,255,0.1); padding: 0 4px; border-radius: 3px; }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, #000 0%, #1a1a1a 100%);
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Navigation Tabs */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            flex-wrap: wrap;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 12px 24px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn:hover { border-color: var(--accent); color: var(--text-main); }
+        .nav-btn.active {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-dim);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .intro-section {
+            background: var(--bg-card);
+            padding: 30px;
+            border-left: 4px solid var(--accent);
+            margin-bottom: 30px;
+        }
+
+        .intro-title { font-size: 1.5rem; margin-bottom: 10px; color: var(--accent); }
+        .intro-text { color: var(--text-muted); font-size: 1.1rem; }
+
+        /* Diagram Container */
+        .diagram-container {
+            background: rgba(0,0,0,0.3);
+            border: 1px dashed var(--border);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .diagram-label {
+            color: var(--accent);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Comparison Box */
+        .comparison-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        .comp-title { color: var(--vs-color); font-weight: bold; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 10px; }
+        .comp-text { color: #ddd; font-size: 1rem; margin-bottom: 15px; }
+
+        .comp-examples {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .comp-example-card {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-left: 2px solid var(--vs-color);
+        }
+
+        .comp-ex-label { font-size: 0.75rem; color: var(--vs-color); text-transform: uppercase; margin-bottom: 5px; }
+        .comp-ex-text { font-style: italic; color: #ccc; font-size: 0.9rem; }
+
+        /* Power Move Box */
+        .power-box {
+            background: rgba(0, 204, 255, 0.05);
+            border: 1px solid var(--power-color);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        .power-title { color: var(--power-color); font-weight: bold; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 10px; }
+        .power-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .power-col h4 { color: #fff; font-size: 0.9rem; margin-bottom: 8px; text-transform: uppercase; }
+        .power-col p { color: #aaa; font-size: 0.95rem; }
+        .power-bad { color: var(--error); }
+        .power-good { color: var(--accent); }
+
+        /* Bridge Expression Box */
+        .bridge-section {
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        .bridge-title {
+            color: var(--bridge-color);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--bridge-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .bridge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .bridge-card {
+            background: rgba(255, 153, 0, 0.05);
+            border: 1px solid var(--bridge-color);
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .bridge-example { color: #fff; font-size: 1rem; margin-bottom: 8px; font-style: italic; }
+        .bridge-context { color: var(--text-muted); font-size: 0.85rem; }
+        .bridge-highlight { color: var(--bridge-color); font-weight: bold; }
+
+        /* Distinction Matrix */
+        .distinction-section { margin-top: 30px; }
+        .distinction-title { color: #fff; font-size: 1rem; text-transform: uppercase; margin-bottom: 15px; border-bottom: 1px solid #444; display: inline-block; }
+        .distinction-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .dist-card { padding: 15px; border-radius: 4px; border: 1px solid #333; }
+        .dist-card.critical { background: rgba(255, 77, 77, 0.1); border-color: var(--error); }
+        .dist-card.severe { background: rgba(255, 0, 255, 0.1); border-color: #ff00ff; }
+        .dist-card.material { background: rgba(0, 255, 157, 0.1); border-color: var(--accent); }
+        .dist-head { font-weight: bold; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 5px; }
+        .dist-card.critical .dist-head { color: var(--error); }
+        .dist-card.severe .dist-head { color: #ff00ff; }
+        .dist-card.material .dist-head { color: var(--accent); }
+        .dist-def { font-size: 0.85rem; color: #ddd; margin-bottom: 8px; }
+        .dist-ex { font-size: 0.8rem; color: #aaa; font-style: italic; }
+
+        /* Scenarios */
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s;
+        }
+
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .scenario-text {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            font-weight: 500;
+            border-left: 3px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        .context-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Brazil Box */
+        .brazil-box {
+            background: rgba(255, 204, 0, 0.05);
+            border: 1px solid var(--brazil-yellow);
+            border-radius: 6px;
+            padding: 15px;
+        }
+
+        .brazil-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .flag-icon { font-size: 1.5rem; }
+
+        .brazil-equiv-label {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--brazil-yellow);
+            text-transform: uppercase;
+        }
+
+        .brazil-equiv-text {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .brazil-explanation {
+            font-size: 0.9rem;
+            color: #ddd;
+            line-height: 1.4;
+        }
+
+        /* Exercise Section */
+        .exercise-section {
+            background: linear-gradient(45deg, #1a1a1a, #222);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .prompt { font-size: 1.2rem; margin-bottom: 20px; color: var(--accent); }
+
+        .input-area {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px;
+            background: #000;
+            border: 1px solid var(--border);
+            color: #fff;
+            border-radius: 4px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .input-area:focus { outline: none; border-color: var(--accent); }
+
+        .check-btn {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .check-btn:hover { background: #00cc7d; }
+
+        .feedback { margin-top: 15px; font-weight: bold; min-height: 24px; }
+        .feedback.success { color: var(--accent); }
+        .feedback.error { color: var(--error); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Lego Disruptive <span style="color:var(--accent)">Block Chain</span></h1>
+        <div class="subtitle">Executive English for Brazilian Leaders</div>
+    </header>
+
+    <div class="nav-container">
+        <button class="nav-btn active" onclick="switchTab('may-i')">May I</button>
+        <button class="nav-btn" onclick="switchTab('i-beg-to-differ')">I Beg to Differ</button>
+        <button class="nav-btn" onclick="switchTab('buffer-phrases')">Buffer Phrases</button>
+        <button class="nav-btn" onclick="switchTab('may-i-situations')">May I? - Different Situations</button>
+    </div>
+
+    <div class="container" id="content-area">
+        <!-- Content injected via JS -->
+    </div>
+
+    <script>
+        // 1. Initialize Mermaid manually to prevent auto-load errors
+        mermaid.initialize({ startOnLoad: false });
+
+        const lessonData = {
+            "may-i": {
+                title: "The Versatile 'May I'",
+                why: "Beyond simple permission, '<span class='h-yellow'>May I</span>' is a powerful phrase for politely initiating actions, offering help, or requesting attention in professional settings. It conveys respect and confidence.",
+                diagramCode: `
+                graph TD
+                  A((MAY I))
+                  A --> B[Initiate Action]
+                  A --> C[Offer Assistance]
+                  A --> D[Request Attention]
+                  B --> B1[May I start the presentation?]
+                  C --> C1[May I help you with that?]
+                  D --> D1[May I have a word?]
+                  style A fill:#00ff9d,color:#000
+                  style B fill:#181b21,stroke:#00ff9d,color:#fff
+                  style C fill:#181b21,stroke:#00ff9d,color:#fff
+                  style D fill:#181b21,stroke:#00ff9d,color:#fff
+                `,
+                powerMove: {
+                    title: "Formal vs. Informal Permission",
+                    bad: "\"Can I open the meeting?\" (Too direct, less formal)",
+                    good: "\"<span class='h-yellow'>May I</span> open the meeting?\" (Polite, professional, respectful of hierarchy)"
+                },
+                scenarios: [
+                    {
+                        company: "Scenario 1: Initiating a Meeting",
+                        role: "Team Lead",
+                        name: "Sofia",
+                        text: "\"Good morning, everyone. <span class='h-yellow'>May I</span> begin by outlining today's agenda?\"",
+                        context: "Sofia politely takes control, signaling the start of the meeting."
+                    },
+                    {
+                        company: "Scenario 2: Offering Help",
+                        role: "Colleague",
+                        name: "Ricardo",
+                        text: "\"I noticed you're struggling with the report. <span class='h-yellow'>May I</span> offer some assistance?\"",
+                        context: "Ricardo extends help respectfully, without assuming the other person's inability."
+                    },
+                    {
+                        company: "Scenario 3: Requesting a Moment",
+                        role: "Executive Assistant",
+                        name: "Paula",
+                        text: "\"Excuse me, Mr. Silva. <span class='h-yellow'>May I</span> have a quick word about your schedule?\"",
+                        context: "Paula requests attention politely, acknowledging the other person's time."
+                    }
+                ],
+                brazilEquiv: "POSSO / PERMITA-ME",
+                brazilTip: "Use '<span class='h-yellow'>May I</span>' for formal requests or when you want to show extra deference. It's more polished than 'Can I'.",
+                exercise: {
+                    prompt: "Translate: 'Posso apresentar os resultados agora?' (Use: May I)",
+                    keywords: ["may i", "present", "results", "now"],
+                    successMsg: "Excellent! You've mastered the polite initiation.",
+                    failMsg: "Remember to start with 'May I' for a professional tone."
+                }
+            },
+            "i-beg-to-differ": {
+                title: "The Art of 'I Beg to Differ'",
+                why: "Disagreeing in a professional setting requires finesse. '<span class='h-pink'>I beg to differ</span>' is a highly formal and polite way to express disagreement, signaling that you hold a different opinion without being confrontational or dismissive.",
+                diagramCode: `
+                graph TD
+                  A{Statement Made} --> B[Acknowledge (Optional)]
+                  B --> C[Softener: I beg to differ]
+                  C --> D[Present Counterpoint]
+                  style A fill:#181b21,stroke:#ff0055,color:#fff
+                  style B fill:#181b21,stroke:#ff0055,color:#fff
+                  style C fill:#ff0055,color:#fff
+                  style D fill:#181b21,stroke:#ff0055,color:#fff
+                `,
+                comparison: {
+                    title: "VS: Direct vs. Diplomatic Disagreement",
+                    text: "Avoid direct statements like 'You are wrong' or 'I don't agree'. '<span class='h-pink'>I beg to differ</span>' creates space for discussion rather than shutting it down.",
+                    examples: [
+                        { label: "Too Direct", text: "\"That's incorrect. Our strategy won't work.\"" },
+                        { label: "Diplomatic", text: "\"With all due respect, <span class='h-pink'>I beg to differ</span> on the feasibility of that approach.\"" }
+                    ]
+                },
+                scenarios: [
+                    {
+                        company: "Scenario 1: Challenging a Strategy",
+                        role: "Senior Consultant",
+                        name: "Gustavo",
+                        text: "\"While I understand the rationale, <span class='h-pink'>I beg to differ</span> on the projected market growth for next quarter.\"",
+                        context: "Gustavo politely challenges a key assumption without attacking the speaker."
+                    },
+                    {
+                        company: "Scenario 2: Disagreeing with a Decision",
+                        role: "Board Member",
+                        name: "Helena",
+                        text: "\"On this particular point, <span class='h-pink'>I beg to differ</span>. The long-term risks outweigh the short-term gains.\"",
+                        context: "Helena expresses a strong counter-opinion respectfully within a formal setting."
+                    }
+                ],
+                brazilEquiv: "COM TODO O RESPEITO, DISCORDO / PERMITO-ME DISCORDAR",
+                brazilTip: "This phrase is quite formal. Use it when you need to be firm but maintain utmost politeness, especially with superiors or clients.",
+                exercise: {
+                    prompt: "Translate: 'Com todo o respeito, discordo da sua análise.' (Use: I beg to differ)",
+                    keywords: ["i beg to differ", "analysis"],
+                    successMsg: "Perfect! You've mastered polite disagreement.",
+                    failMsg: "Remember to use 'I beg to differ' to soften your disagreement."
+                }
+            },
+            "buffer-phrases": {
+                title: "The Power of Buffer Phrases",
+                why: "Buffer phrases are essential for softening direct statements, introducing sensitive topics, or buying time to formulate your thoughts. They create a smoother, more diplomatic flow in conversations, preventing abruptness or perceived rudeness.",
+                diagramCode: `
+                graph TD
+                  A[Direct Statement] --> B{Add Buffer?}
+                  B -- Yes --> C[Buffer Phrase]
+                  C --> D[Softened Statement]
+                  B -- No --> E[Abrupt/Direct]
+                  style A fill:#181b21,stroke:#ff9900,color:#fff
+                  style C fill:#ff9900,color:#fff
+                  style D fill:#181b21,stroke:#ff9900,color:#fff
+                  style E fill:#ff4d4d,color:#fff
+                `,
+                bridgeExamples: [
+                    {
+                        text: "\"<span class='bridge-highlight'>Just to clarify</span>, are we talking about the Q1 or Q2 figures?\"",
+                        context: "<strong>Clarification:</strong> Softly interrupting to ensure understanding."
+                    },
+                    {
+                        text: "\"<span class='bridge-highlight'>With all due respect</span>, I think we need to reconsider the budget allocation.\"",
+                        context: "<strong>Polite Disagreement:</strong> Introducing a challenging point respectfully."
+                    },
+                    {
+                        text: "\"<span class='bridge-highlight'>If I understand correctly</span>, the main challenge is resource allocation.\"",
+                        context: "<strong>Confirming Understanding:</strong> Paraphrasing to show you're listening and to confirm."
+                    },
+                    {
+                        text: "\"<span class='bridge-highlight'>I appreciate your point</span>, however, we have a different perspective.\"",
+                        context: "<strong>Acknowledging before Countering:</strong> Showing respect for the other's view before presenting your own."
+                    }
+                ],
+                scenarios: [
+                    {
+                        company: "Scenario 1: Introducing Bad News",
+                        role: "Project Manager",
+                        name: "Daniela",
+                        text: "\"<span class='h-cyan'>I'm afraid I have some difficult news</span> regarding the project timeline.\"",
+                        context: "Daniela prepares her audience for negative information, softening the blow."
+                    },
+                    {
+                        company: "Scenario 2: Correcting Information",
+                        role: "Analyst",
+                        name: "Eduardo",
+                        text: "\"<span class='h-cyan'>Just to be clear</span>, the sales figures actually increased by 15%, not 10%.\"",
+                        context: "Eduardo corrects a fact politely, avoiding a direct 'You're wrong'."
+                    },
+                    {
+                        company: "Scenario 3: Requesting a Delay",
+                        role: "Developer",
+                        name: "Fernanda",
+                        text: "\"<span class='h-cyan'>I was wondering if it would be possible to</span> extend the deadline by a day or two.\"",
+                        context: "Fernanda uses a soft, indirect request to ask for flexibility."
+                    }
+                ],
+                brazilEquiv: "SÓ PARA ESCLARECER / COM TODO O RESPEITO / EU ESTAVA PENSANDO SE SERIA POSSÍVEL",
+                brazilTip: "Buffer phrases are like a linguistic cushion. They make your communication smoother and more palatable, especially in high-stakes conversations.",
+                exercise: {
+                    prompt: "Translate: 'Só para esclarecer, você pode confirmar a data?' (Use: Just to clarify)",
+                    keywords: ["just to clarify", "confirm", "date"],
+                    successMsg: "Excellent! You've used a perfect buffer.",
+                    failMsg: "Try starting with 'Just to clarify' to soften the request."
+                }
+            },
+            "may-i-situations": { // Renamed key for the new tab
+                title: "Deep Dive: 'May I?' in Professional Situations",
+                why: "This tab focuses exclusively on the versatile phrase '<span class='h-yellow'>May I?</span>' – exploring its various applications from seeking permission to politely interrupting or offering assistance, always maintaining a professional and respectful tone.",
+                diagramCode: `
+                graph TD
+                  A((MAY I?))
+                  A --> B[Seek Permission]
+                  A --> C[Offer Help]
+                  A --> D[Polite Interruption]
+                  A --> E[Initiate Action]
+                  B --> B1[May I ask a question?]
+                  C --> C1[May I assist you?]
+                  D --> D1[May I interject briefly?]
+                  E --> E1[May I proceed with the next step?]
+                  style A fill:#00ff9d,color:#000
+                  style B,C,D,E fill:#181b21,stroke:#00ff9d,color:#fff
+                `,
+                powerMove: {
+                    title: "The Nuance of 'May I?' vs. 'Can I?'",
+                    bad: "\"Can I share my screen?\" (Less formal, implies ability)",
+                    good: "\"<span class='h-yellow'>May I</span> share my screen?\" (More formal, implies permission and respect)",
+                    note: "Use 'May I?' when seeking permission, especially in formal settings or with superiors. 'Can I?' is more about capability."
+                },
+                mayIExamples: [ // Renamed from bridgeExamples to be specific to May I
+                    {
+                        text: "\"Excuse me, <span class='bridge-highlight'>may I</span> add a point here?\"",
+                        context: "<strong>Polite Interruption:</strong> Gently entering a conversation to contribute."
+                    },
+                    {
+                        text: "\"Before we conclude, <span class='bridge-highlight'>may I</span> quickly summarize the key decisions?\"",
+                        context: "<strong>Initiating Action:</strong> Taking the lead to perform a task."
+                    },
+                    {
+                        text: "\"I see you're reviewing the document. <span class='bridge-highlight'>May I</span> offer a second pair of eyes?\"",
+                        context: "<strong>Offering Assistance:</strong> Proposing help in a non-intrusive way."
+                    }
+                ],
+                scenarios: [
+                    {
+                        company: "Scenario 1: Requesting to Speak",
+                        role: "Junior Analyst",
+                        name: "Bruno",
+                        text: "\"During the Q&A, <span class='h-yellow'>may I</span> ask a follow-up question about the budget?\"",
+                        context: "Bruno politely requests permission to speak, showing respect for the speaker's turn."
+                    },
+                    {
+                        company: "Scenario 2: Offering a Solution",
+                        role: "IT Specialist",
+                        name: "Camila",
+                        text: "\"The system seems to be frozen. <span class='h-yellow'>May I</span> try restarting the application?\"",
+                        context: "Camila offers a solution, seeking approval before taking action."
+                    },
+                    {
+                        company: "Scenario 3: Changing the Topic",
+                        role: "Marketing Director",
+                        name: "Diego",
+                        text: "\"Now that we've covered sales, <span class='h-yellow'>may I</span> shift our focus to the upcoming campaign?\"",
+                        context: "Diego uses 'May I?' to smoothly transition to a new topic, acknowledging the current discussion."
+                    }
+                ],
+                brazilEquiv: "POSSO / PERMITA-ME / COM LICENÇA",
+                brazilTip: "The power of '<span class='h-yellow'>May I?</span>' lies in its inherent politeness and formality. It's perfect for navigating professional interactions with grace.",
+                exercise: {
+                    prompt: "Translate: 'Com licença, posso fazer uma sugestão?' (Use: May I)",
+                    keywords: ["may i", "make a suggestion", "offer a suggestion"],
+                    successMsg: "Fantastic! You've used 'May I?' perfectly.",
+                    failMsg: "Remember to start with 'May I' for a polite request."
+                }
+            }
+        };
+
+        // --- LOGIC ---
+        let currentKey = 'may-i'; // Set initial tab to 'may-i'
+
+        async function renderContent(key) {
+            currentKey = key;
+            const data = lessonData[key];
+            const container = document.getElementById('content-area');
+
+            // Optional Comparison Box
+            let comparisonHTML = '';
+            if (data.comparison) {
+                let examplesHTML = '';
+                if (data.comparison.examples) {
+                    examplesHTML = `<div class="comp-examples">
+                        ${data.comparison.examples.map(ex => `
+                            <div class="comp-example-card">
+                                <div class="comp-ex-label">${ex.label}</div>
+                                <div class="comp-ex-text">${ex.text}</div>
+                            </div>
+                        `).join('')}
+                    </div>`;
+                }
+
+                comparisonHTML = `
+                    <div class="comparison-box">
+                        <div class="comp-title">${data.comparison.title}</div>
+                        <div class="comp-text">${data.comparison.text}</div>
+                        ${examplesHTML}
+                    </div>
+                `;
+            }
+
+            // Optional Power Move Box
+            let powerHTML = '';
+            if (data.powerMove) {
+                powerHTML = `
+                    <div class="power-box">
+                        <div class="power-title">${data.powerMove.title}</div>
+                        <div class="power-grid">
+                            <div class="power-col">
+                                <h4 class="power-bad">Avoid / Weak</h4>
+                                <p>${data.powerMove.bad}</p>
+                            </div>
+                            <div class="power-col">
+                                <h4 class="power-good">Use / Strong</h4>
+                                <p>${data.powerMove.good}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Distinction Matrix (Not used in new content, but kept for structure)
+            let distinctionHTML = '';
+            if (data.distinctionMatrix) {
+                distinctionHTML = `
+                    <div class="distinction-section">
+                        <div class="distinction-title">The Distinction Matrix</div>
+                        <div class="distinction-grid">
+                            ${data.distinctionMatrix.map(d => `
+                                <div class="dist-card ${d.type}">
+                                    <div class="dist-head">${d.title}</div>
+                                    <div class="dist-def">${d.def}</div>
+                                    <div class="dist-ex">Ex: ${d.ex}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Bridge Expression Section (now also handles mayIExamples)
+            let bridgeHTML = '';
+            if (data.bridgeExamples || data.mayIExamples) { // Check for either
+                const examplesToUse = data.mayIExamples || data.bridgeExamples; // Prioritize mayIExamples if present
+                const titleText = data.mayIExamples ? "Versatile Uses of 'May I?'" : "As a Bridge Expression";
+
+                bridgeHTML = `
+                    <div class="bridge-section">
+                        <div class="bridge-title">${titleText}</div>
+                        <div class="bridge-grid">
+                            ${examplesToUse.map(b => `
+                                <div class="bridge-card">
+                                    <div class="bridge-example">${b.text}</div>
+                                    <div class="bridge-context">${b.context}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Generate Scenarios HTML
+            let scenariosHTML = data.scenarios.map(s => `
+                <div class="card">
+                    <div class="card-header">
+                        <span>${s.company}</span>
+                        <span>${s.role}: ${s.name}</span>
+                    </div>
+                    <div class="scenario-text">${s.text}</div>
+                    <div class="context-text">${s.context}</div>
+
+                    <div class="brazil-box">
+                        <div class="brazil-header">
+                            <div class="flag-icon">🇧🇷</div>
+                            <div>
+                                <span class="brazil-equiv-label">Real Equivalent</span>
+                                <span class="brazil-equiv-text">${data.brazilEquiv}</span>
+                            </div>
+                        </div>
+                        <div class="brazil-explanation">${data.brazilTip}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Full HTML Injection
+            container.innerHTML = `
+                <div class="intro-section">
+                    <h2 class="intro-title">${data.title}</h2>
+                    <p class="intro-text">${data.why}</p>
+
+                    <!-- Diagram Container -->
+                    ${data.diagramCode ? `
+                    <div class="diagram-container">
+                        <span class="diagram-label">Visual Logic</span>
+                        <div class="mermaid">
+                            ${data.diagramCode}
+                        </div>
+                    </div>
+                    ` : ''}
+
+                    ${comparisonHTML}
+                    ${powerHTML}
+                    ${distinctionHTML}
+                    ${bridgeHTML}
+                </div>
+
+                <div class="scenarios-grid">
+                    ${scenariosHTML}
+                </div>
+
+                <div class="exercise-section">
+                    <p class="prompt">${data.exercise.prompt}</p>
+                    <input type="text" id="user-input" class="input-area" placeholder="Type your translation here..." onkeypress="handleEnter(event)">
+                    <br>
+                    <button class="check-btn" onclick="checkAnswer()">Check Answer</button>
+                    <div id="feedback-msg" class="feedback"></div>
+                </div>
+            `;
+
+            // Re-run Mermaid to render the new diagram
+            if (data.diagramCode) {
+                const mermaidDiv = document.querySelector('.mermaid');
+                if (mermaidDiv) {
+                    mermaidDiv.removeAttribute('data-processed'); // Clear previous diagram attributes
+                    try {
+                        await mermaid.run({
+                            nodes: [mermaidDiv]
+                        });
+                    } catch (e) {
+                        console.log("Mermaid error:", e);
+                    }
+                }
+            }
+        }
+
+        function switchTab(key) {
+            // Update Buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            // Use event.currentTarget to ensure 'this' refers to the button clicked
+            const clickedButton = event.currentTarget;
+            clickedButton.classList.add('active');
+
+            // Render Content
+            renderContent(key);
+        }
+
+        function checkAnswer() {
+            const input = document.getElementById('user-input').value.toLowerCase();
+            const feedback = document.getElementById('feedback-msg');
+            const data = lessonData[currentKey].exercise;
+
+            // Check if all keywords are present (simple validation)
+            const hitCount = data.keywords.filter(word => input.includes(word.toLowerCase())).length;
+
+            // Logic: If they hit the main phrase or most keywords
+            // Adjusted logic for more flexibility in keyword matching
+            const isCorrect = data.keywords.some(keyword => input.includes(keyword.toLowerCase())) &&
+                              hitCount >= Math.ceil(data.keywords.length / 2); // At least half the keywords, or the main one
+
+            if (isCorrect) {
+                feedback.textContent = data.successMsg;
+                feedback.className = "feedback success";
+            } else {
+                feedback.textContent = data.failMsg;
+                feedback.className = "feedback error";
+            }
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') checkAnswer();
+        }
+
+        // Initial Render
+        renderContent('may-i');
+
+    </script>
+</body>
+</html>
